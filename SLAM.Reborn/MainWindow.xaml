@@ -4,61 +4,6 @@
   </WindowChrome.WindowChrome>
   <Window.Resources>
     <local:RarityColorConverter x:Key="RarityColorConverter"/>
-    <Style x:Key="TitleBarButtonStyle" TargetType="Button">
-      <Setter Property="Background" Value="Transparent"/>
-      <Setter Property="Foreground" Value="#DDDDDD"/>
-      <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border Background="{TemplateBinding Background}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#3F3F41"/>
-        </Trigger>
-      </Style.Triggers>
-    </Style>
-    <Style x:Key="CloseButtonStyle" TargetType="Button" BasedOn="{StaticResource TitleBarButtonStyle}">
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#E81123"/>
-          <Setter Property="Foreground" Value="White"/>
-        </Trigger>
-      </Style.Triggers>
-    </Style>
-    <Style x:Key="ActionButtonStyle" TargetType="Button">
-      <Setter Property="Background" Value="#20232a"/>
-      <Setter Property="Foreground" Value="White"/>
-      <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="10,5"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border Background="{TemplateBinding Background}" CornerRadius="4">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#3F3F46"/>
-        </Trigger>
-      </Style.Triggers>
-    </Style>
-    <Style x:Key="PrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
-      <Setter Property="Background" Value="#1A9fff"/>
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#1C97EA"/>
-        </Trigger>
-      </Style.Triggers>
-    </Style>
     <Style x:Key="PathIconStyle" TargetType="Path">
       <Setter Property="Fill" Value="White"/>
       <Setter Property="Width" Value="16"/>

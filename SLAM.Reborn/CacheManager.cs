@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace SLAM.Reborn {
@@ -18,9 +18,11 @@ namespace SLAM.Reborn {
           }
 
           // 2. Iterate over games and clean up folders for uninstalled & non-favorite games
+          var bgCacheDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache", "backgrounds");
+          var favoriteIds = new HashSet<uint>(state.FavoriteGameIds);
           foreach (var game in state.AllGames) {
             bool isInstalled = game.IsInstalled;
-            bool isFavorite = state.FavoriteGameIds.Contains(game.Id);
+            bool isFavorite = favoriteIds.Contains(game.Id);
 
             if (!isInstalled && !isFavorite) {
               // Delete the achievement icons folder for this game
@@ -30,7 +32,6 @@ namespace SLAM.Reborn {
               }
               
               // Delete the game's high-res background image
-              var bgCacheDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache", "backgrounds");
               var bgFile = Path.Combine(bgCacheDir, $"{game.Id}.jpg");
               if (File.Exists(bgFile)) {
                 try { File.Delete(bgFile); } catch { }

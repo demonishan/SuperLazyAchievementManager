@@ -14,7 +14,8 @@ namespace SLAM.Reborn {
         ConfirmButton.Opacity = 0.5;
         ConfirmCheckBox.Visibility = Visibility.Visible;
       }
-      Owner = Application.Current.MainWindow;
+      var mainWindow = Application.Current?.MainWindow;
+      if (mainWindow != null && mainWindow != this && mainWindow.IsLoaded) Owner = mainWindow;
     }
     private void CheckBox_Checked(object sender, RoutedEventArgs e) {
       ConfirmButton.IsEnabled = true;

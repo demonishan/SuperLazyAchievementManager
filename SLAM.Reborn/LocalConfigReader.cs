@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text.RegularExpressions;
 namespace SLAM.Reborn {
   public static class LocalConfigReader {
+    private static readonly Regex KeyValueRegex = new Regex("^\"(?<key>[^\"]+)\"(\\s*\"(?<value>[^\"]+)\")?$", RegexOptions.Compiled);
     public struct GamePlayStats {
       public int PlayTimeMinutes;
       public long LastPlayedTime;
@@ -12,41 +12,35 @@ namespace SLAM.Reborn {
     public static GamePlayStats GetAppStats(string steamInstallPath, uint accountId, uint appId) {
       var stats = new GamePlayStats();
       try {
-        string userDataPath = Path.Combine(steamInstallPath, "userdata", accountId.ToString());
-        if (!Directory.Exists(userDataPath)) return stats;
-        string localConfigPath = Path.Combine(userDataPath, "config", "localconfig.vdf");
+        string localConfigPath = Path.Combine(steamInstallPath, "userdata", accountId.ToString(), "config", "localconfig.vdf");
         if (!File.Exists(localConfigPath)) return stats;
-        string[] lines = File.ReadAllLines(localConfigPath);
-        return ParseStatsFromVdf(lines, appId.ToString());
+        return ParseStatsFromVdf(File.ReadLines(localConfigPath), appId.ToString());
       } catch { return stats; }
     }
-    public static int GetPlayTimeMinutes(string steamInstallPath, uint accountId, uint appId) => GetAppStats(steamInstallPath, accountId, appId).PlayTimeMinutes;
-    private static GamePlayStats ParseStatsFromVdf(string[] lines, string appId) {
+    private static GamePlayStats ParseStatsFromVdf(IEnumerable<string> lines, string appId) {
       var stats = new GamePlayStats();
-      var desiredPath = new List<string> { "userlocalconfigstore", "software", "valve", "steam", "apps", appId.ToLowerInvariant() };
-      Stack<string> currentPath = new Stack<string>();
+      string[] desiredPath = { "userlocalconfigstore", "software", "valve", "steam", "apps", appId.ToLowerInvariant() };
+      var currentPath = new List<string>();
       string pendingKey = null;
       foreach (string rawLine in lines) {
         string line = rawLine.Trim();
         if (string.IsNullOrEmpty(line) || line.StartsWith("//")) continue;
         if (line == "{") {
-          if (pendingKey != null) {
-            currentPath.Push(pendingKey.ToLowerInvariant());
-            pendingKey = null;
-          } else currentPath.Push("<unknown>");
+          currentPath.Add(pendingKey != null ? pendingKey.ToLowerInvariant() : "<unknown>");
+          pendingKey = null;
           continue;
         }
         if (line == "}") {
-          if (currentPath.Count > 0) currentPath.Pop();
+          if (currentPath.Count > 0) currentPath.RemoveAt(currentPath.Count - 1);
           continue;
         }
-        var match = Regex.Match(line, "^\"(?<key>[^\"]+)\"(\\s*\"(?<value>[^\"]+)\")?$");
+        var match = KeyValueRegex.Match(line);
         if (match.Success) {
           string key = match.Groups["key"].Value;
           string value = match.Groups["value"].Success ? match.Groups["value"].Value : null;
           if (value == null) pendingKey = key;
           else {
-            if (currentPath.Count == desiredPath.Count && currentPath.Reverse().SequenceEqual(desiredPath)) {
+            if (IsPathMatch(currentPath, desiredPath)) {
               if (key.Equals("PlayTime", StringComparison.OrdinalIgnoreCase)) int.TryParse(value, out stats.PlayTimeMinutes);
               else if (key.Equals("LastPlayed", StringComparison.OrdinalIgnoreCase)) long.TryParse(value, out stats.LastPlayedTime);
             }
@@ -55,6 +49,11 @@ namespace SLAM.Reborn {
         }
       }
       return stats;
+    }
+    private static bool IsPathMatch(List<string> currentPath, string[] desiredPath) {
+      if (currentPath.Count != desiredPath.Length) return false;
+      for (int i = 0; i < desiredPath.Length; i++) if (currentPath[i] != desiredPath[i]) return false;
+      return true;
     }
   }
 }

@@ -1,5 +1,13 @@
 ## Change Log
 
+## [8.8.4] - 2026-12-05
+### Fixed
+- Timer Mode: Fixed achievement drag-and-drop reordering not sticking when sorting was active, dropping onto text runs (`Global Stats:` / `ETA:`), or preserving unlocked achievements.
+- Timer Mode: Fixed timer cancellation races, status bar text overwrites when stopping/backing out, and sort dropdown visibility after stopping a timer.
+- UI & Caching: Fixed game background image caching to check local disk first and cancel stale requests on navigation.
+### Changed
+- Refactoring: Extracted models/converters into `Models.cs`, consolidated shared WPF styles into `App.xaml`, unified exception handling, and hardened Steam context switching and interop.
+
 ## [8.8.3] - 2026-07-23
 ### Added
 - Help & Support: Added a new "Need help?" button to the title bar which directly links to the new, comprehensive online tutorial and guide.

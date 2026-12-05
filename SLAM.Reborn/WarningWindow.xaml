@@ -11,66 +11,13 @@
     <WindowChrome CaptionHeight="32" GlassFrameThickness="0" CornerRadius="0" />
   </WindowChrome.WindowChrome>
   <Window.Resources>
-    <Style x:Key="TitleBarButtonStyle" TargetType="Button">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="#DDDDDD" />
-      <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Width" Value="46" />
-      <Setter Property="Height" Value="32" />
-      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border Background="{TemplateBinding Background}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#3F3F41" />
-        </Trigger>
-      </Style.Triggers>
-    </Style>
-    <Style x:Key="CloseButtonStyle" TargetType="Button"
-      BasedOn="{StaticResource TitleBarButtonStyle}">
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#E81123" />
-          <Setter Property="Foreground" Value="White" />
-        </Trigger>
-      </Style.Triggers>
-    </Style>
-    <Style x:Key="ActionButtonStyle" TargetType="Button">
-      <Setter Property="Background" Value="#20232a" />
-      <Setter Property="Foreground" Value="White" />
-      <Setter Property="BorderThickness" Value="0" />
+    <Style x:Key="DialogActionButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
       <Setter Property="Padding" Value="15,8" />
       <Setter Property="FontSize" Value="14" />
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="border" Property="Background" Value="#3F3F46" />
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
     </Style>
-    <Style x:Key="PrimaryActionButtonStyle" TargetType="Button"
-      BasedOn="{StaticResource ActionButtonStyle}">
-      <Setter Property="Background" Value="#1A9fff" />
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#1C97EA" />
-        </Trigger>
-      </Style.Triggers>
+    <Style x:Key="DialogPrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryActionButtonStyle}">
+      <Setter Property="Padding" Value="15,8" />
+      <Setter Property="FontSize" Value="14" />
     </Style>
   </Window.Resources>
   <Grid>
@@ -83,6 +30,7 @@
       <TextBlock x:Name="TitleText" Text="Warning" VerticalAlignment="Center" Margin="10,0" Foreground="#DDDDDD"
         FontSize="16" FontWeight="Bold" />
       <Button Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+        Width="46" Height="32" WindowChrome.IsHitTestVisibleInChrome="True"
         HorizontalAlignment="Right" Click="Close_Click" Style="{StaticResource CloseButtonStyle}" />
     </Grid>
     <Grid Grid.Row="1" Margin="20">
@@ -109,10 +57,10 @@
     <Grid Grid.Row="2" Background="#20232a" Height="60">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button x:Name="CancelButton" Content="Nope! Tactical Retreat!" Click="Close_Click"
-          Style="{StaticResource ActionButtonStyle}" Background="Transparent" Margin="0,0,10,0"
+          Style="{StaticResource DialogActionButtonStyle}" Background="Transparent" Margin="0,0,10,0"
           Height="40" MinWidth="50" />
         <Button x:Name="ConfirmButton" Content="I accept my fate!" Click="Confirm_Click"
-          Style="{StaticResource PrimaryActionButtonStyle}" Margin="0,0,10,0" Height="40"
+          Style="{StaticResource DialogPrimaryActionButtonStyle}" Margin="0,0,10,0" Height="40"
           MinWidth="50" />
       </StackPanel>
     </Grid>

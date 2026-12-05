@@ -293,7 +293,8 @@ namespace SAM.API {
       private delegate IntPtr NativeGetISteamUserStats(IntPtr self, int user, int pipe, IntPtr version);
       [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
       private delegate IntPtr NativeGetISteamUtils(IntPtr self, int pipe, IntPtr version);
-      private delegate IntPtr NativeGetISteamApps(int user, int pipe, IntPtr version);
+      [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
+      private delegate IntPtr NativeGetISteamApps(IntPtr self, int user, int pipe, IntPtr version);
       public int CreateSteamPipe() => Call<int, NativeCreateSteamPipe>(Functions.CreateSteamPipe, ObjectAddress);
       public bool ReleaseSteamPipe(int pipe) => Call<bool, NativeReleaseSteamPipe>(Functions.ReleaseSteamPipe, ObjectAddress, pipe);
       public int CreateLocalUser(ref int pipe, Types.AccountType type) => GetFunction<NativeCreateLocalUser>(Functions.CreateLocalUser)(ObjectAddress, ref pipe, type);
@@ -331,7 +332,7 @@ namespace SAM.API {
       public SteamApps008 GetSteamApps008(int user, int pipe) => GetISteamApps<SteamApps008>(user, pipe, "STEAMAPPS_INTERFACE_VERSION008");
       private TClass GetISteamApps<TClass>(int user, int pipe, string version) where TClass : INativeWrapper, new() {
         using (var nativeVersion = NativeStrings.StringToStringHandle(version)) {
-          IntPtr address = Call<IntPtr, NativeGetISteamApps>(Functions.GetISteamApps, user, pipe, nativeVersion.Handle);
+          IntPtr address = Call<IntPtr, NativeGetISteamApps>(Functions.GetISteamApps, ObjectAddress, user, pipe, nativeVersion.Handle);
           TClass result = new();
           result.SetupFunctions(address);
           return result;
@@ -477,7 +478,7 @@ namespace SAM.API {
     ~Client() => Dispose(false);
     public void Initialize(long appId) {
       if (string.IsNullOrEmpty(Steam.GetInstallPath())) throw new ClientInitializeException(ClientInitializeFailure.GetInstallPath, "failed to get Steam install path");
-      if (appId != 0) Environment.SetEnvironmentVariable("SteamAppId", appId.ToString(CultureInfo.InvariantCulture));
+      Environment.SetEnvironmentVariable("SteamAppId", appId != 0 ? appId.ToString(CultureInfo.InvariantCulture) : null);
       if (!Steam.Load()) throw new ClientInitializeException(ClientInitializeFailure.Load, "failed to load SteamClient");
       SteamClient = Steam.CreateInterface<Wrappers.SteamClient018>("SteamClient018");
       if (SteamClient == null) throw new ClientInitializeException(ClientInitializeFailure.CreateSteamClient, "failed to create ISteamClient018");
