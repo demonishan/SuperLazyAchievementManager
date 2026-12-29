@@ -1,5 +1,9 @@
 ## Change Log
 
+## [8.8.5] - 2026-12-29
+### Fixed
+- Library Loading: Added support for Steam's v42 (`0x0756442A`) sharded appinfo cache (`appcache/appinfo/appinfo_*.vdf`) alongside legacy `appinfo.vdf`, fixing the "No games found" error on updated Steam clients.
+
 ## [8.8.4] - 2026-12-05
 ### Fixed
 - Timer Mode: Fixed achievement drag-and-drop reordering not sticking when sorting was active, dropping onto text runs (`Global Stats:` / `ETA:`), or preserving unlocked achievements.
